@@ -10,7 +10,6 @@ import com.example.demo.vo.DeptVO;
 
 import lombok.RequiredArgsConstructor;
 
-
 @Controller
 //컨트롤러에 final로 지정된 객체를 자동으로 메모리 할당
 @RequiredArgsConstructor
