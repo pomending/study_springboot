@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>부서 목록</title>
+    <script>
+        function del(deptno){
+
+            if( confirm("삭제할까요?") ){
+                location.href="/delete?deptno="+deptno;
+            }
+
+        }
+    </script>
 </head>
 <body>
     <h1>부서목록</h1>
@@ -13,14 +22,19 @@
             <th>부서번호</th>
             <th>부서이름</th>
             <th>부서위치</th>
+            <th>비고</th>
         </tr>
         <tr th:each="vo : ${ deptList }">
             <td th:text="${ vo.deptno }">부서번호</td>
             <td th:text="${ vo.dname }">부서이름</td>
             <td th:text="${ vo.loc }">부서위치</td>
+            <td>
+                <input type="button" value="수정" th:onclick="|location.href='/update?deptno=${vo.deptno}'|" />
+                <input type="button" value="삭제" th:onclick="|del(${vo.deptno})|" />
+            </td>
         </tr>
         <tr>
-            <td colspan="3" align="center">
+            <td colspan="4" align="center">
                 <input type="button" value="부서등록" onclick="location.href='/add'" />
             </td>
         </tr>

@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script>
+        function send(f){
+            
+            let deptno = f.deptno.value;
+            let dname = f.dname.value;
+            let loc = f.loc.value;
+
+            if( deptno === '' || dname === '' || loc === '' ){
+                alert('비어있는 항목이 있어요');
+                return;
+            }
+
+            f.submit();
+
+        }
+    </script>
 </head>
 <body>
     <form action="/add" method="post">

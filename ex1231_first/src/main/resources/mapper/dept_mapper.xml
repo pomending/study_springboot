@@ -8,4 +8,22 @@
         select * from dept
     </select>
 
+    <select id="selectOne" resultType="dept">
+        select * from dept where deptno = #{deptno}
+    </select>
+
+    <insert id="insertDept" parameterType="dept">
+        insert into dept (deptno, dname, loc) values(
+            #{deptno}, #{dname}, #{loc}
+        )
+    </insert>
+
+    <update id="updateDept" parameterType="dept">
+        update dept set dname = #{dname}, loc = #{loc} where deptno = #{deptno}
+    </update>
+
+    <delete id="deleteDept" parameterType="int">
+        delete from dept where deptno = #{deptno}
+    </delete>
+
 </mapper>
